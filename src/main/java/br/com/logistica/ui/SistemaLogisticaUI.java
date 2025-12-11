@@ -491,14 +491,27 @@ public class SistemaLogisticaUI extends JFrame {
         card.add(btnPanel);
         card.add(Box.createVerticalStrut(15));
 
-        // Painel de Valor do Frete (Display Grande)
-        JPanel valorPanel = new JPanel(new BorderLayout());
+        // Painel de Valor do Frete (Display Grande) com border radius
+        JPanel valorPanel = new JPanel(new BorderLayout()) {
+            @Override
+            protected void paintComponent(Graphics g) {
+                super.paintComponent(g);
+                Graphics2D g2 = (Graphics2D) g.create();
+                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+
+                // Desenha borda arredondada verde
+                g2.setColor(UIConstants.ACCENT_SUCCESS);
+                g2.setStroke(new BasicStroke(1.0f));
+                g2.drawRoundRect(0, 0, getWidth() - 1, getHeight() - 1,
+                                UIConstants.BORDER_RADIUS, UIConstants.BORDER_RADIUS);
+
+                g2.dispose();
+            }
+        };
         valorPanel.setOpaque(false);
         valorPanel.setMaximumSize(new Dimension(Integer.MAX_VALUE, 80));
         valorPanel.setAlignmentX(Component.LEFT_ALIGNMENT);
-        valorPanel.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(UIConstants.ACCENT_SUCCESS, 1, true),
-                new EmptyBorder(15, 20, 15, 20)));
+        valorPanel.setBorder(new EmptyBorder(15, 20, 15, 20));
 
         JLabel labelTitulo = new JLabel("Valor do Frete");
         labelTitulo.setFont(new Font(UIConstants.FONT_FAMILY, Font.BOLD, 12));
@@ -626,8 +639,8 @@ public class SistemaLogisticaUI extends JFrame {
                     URL url = java.net.URI.create("https://viacep.com.br/ws/" + cep + "/json/").toURL();
                     HttpURLConnection con = (HttpURLConnection) url.openConnection();
                     con.setRequestMethod("GET");
-                    con.setConnectTimeout(5000);
-                    con.setReadTimeout(5000);
+                    con.setConnectTimeout(15000);
+                    con.setReadTimeout(15000);
 
                     if (con.getResponseCode() == 200) {
                         BufferedReader in = new BufferedReader(new InputStreamReader(con.getInputStream(), "UTF-8"));

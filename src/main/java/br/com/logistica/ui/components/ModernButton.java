@@ -99,11 +99,30 @@ public class ModernButton extends JButton {
     protected void paintComponent(Graphics g) {
         Graphics2D g2 = (Graphics2D) g.create();
         g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+        g2.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
 
-        // Sombreamento suave
+        // Sombra difusa para profundidade (sempre visível)
+        int shadowSize = 4;
+        for (int i = shadowSize; i > 0; i--) {
+            float alpha = (float) (0.08 * (shadowSize - i) / shadowSize);
+            g2.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, alpha));
+            g2.setColor(Color.BLACK);
+            g2.fillRoundRect(
+                i,
+                i + 1,
+                getWidth() - i * 2,
+                getHeight() - i * 2 + 1,
+                UIConstants.BORDER_RADIUS,
+                UIConstants.BORDER_RADIUS);
+        }
+
+        // Resetar composite
+        g2.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 1.0f));
+
+        // Sombreamento adicional no hover
         if (isHovered) {
-            g2.setColor(new Color(0, 0, 0, 50));
-            g2.fillRoundRect(2, 4, getWidth() - 4, getHeight() - 4, UIConstants.BORDER_RADIUS,
+            g2.setColor(new Color(0, 0, 0, 30));
+            g2.fillRoundRect(1, 2, getWidth() - 2, getHeight() - 2, UIConstants.BORDER_RADIUS,
                     UIConstants.BORDER_RADIUS);
         }
 
@@ -112,6 +131,12 @@ public class ModernButton extends JButton {
         g2.setPaint(gp);
 
         g2.fillRoundRect(0, 0, getWidth(), getHeight(), UIConstants.BORDER_RADIUS, UIConstants.BORDER_RADIUS);
+
+        // Borda sutil ao redor do botão
+        g2.setColor(currentColor.brighter());
+        g2.setStroke(new BasicStroke(1.0f));
+        g2.drawRoundRect(0, 0, getWidth() - 1, getHeight() - 1,
+                        UIConstants.BORDER_RADIUS, UIConstants.BORDER_RADIUS);
 
         super.paintComponent(g);
         g2.dispose();
