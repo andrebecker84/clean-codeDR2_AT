@@ -32,10 +32,10 @@
 - [🏗️ Arquitetura](#-arquitetura)
 - [🚀 Como Executar](#-como-executar)
 - [🧪 Testes](#-testes)
+- [🖥️ Interfaces do Sistema](#-interfaces-do-sistema)
 - [📂 Estrutura do Projeto](#-estrutura-do-projeto)
 - [💡 Decisões Técnicas](#-decisões-técnicas)
 - [📖 Documentação Completa](#-documentação-completa)
-- [👨‍💻 Autor](#-autor)
 
 ---
 
@@ -398,6 +398,105 @@ void deveLancarExcecaoQuandoPesoNegativo() {
 
 ---
 
+## 🖥️ Interfaces do Sistema
+
+O projeto oferece duas interfaces distintas: **CLI (Menu Interativo)** e **Interface Gráfica Swing**.
+
+### Interface CLI (Menu Interativo)
+
+Uma interface de linha de comando moderna com tema **Aura**, oferecendo acesso rápido a todas as funcionalidades.
+
+#### Características
+- **Design Moderno**: Paleta de cores RGB personalizadas
+- **Navegação Intuitiva**: Menu numerado com opções claras
+- **Multiplataforma**: Scripts para Windows (`.bat`) e Linux/macOS (`.sh`)
+- **Automação Completa**: Verifica pré-requisitos, compila, testa e executa
+
+#### Screenshots da Interface CLI
+
+**Tela de Boas-Vindas:**
+
+![CLI Welcome](doc/images/UI-UX_CLI_Welcome_2025-12-11_06h07m.png)
+
+**Menu em Execução:**
+
+![CLI Started](doc/images/UI-UX_CLI_Started_2025-12-11_06h10m.png)
+
+**Conclusão de Tarefa:**
+
+![CLI Finished](doc/images/UI-UX_CLI_Finished_2025-12-11_06h13m.png)
+
+---
+
+### Interface Gráfica Swing
+
+Aplicação desktop com tema escuro profissional para gerenciamento de entregas e cálculo de fretes.
+
+#### Características
+- **Tema Dark Mode**: Esquema de cores elegante
+- **Layout Responsivo**: Organização intuitiva
+- **Validações em Tempo Real**: Feedback imediato
+- **Separação de Responsabilidades**: UI isolada da lógica de negócio
+
+#### Como Usar
+
+**Preencher Dados:**
+- **Destinatário**: Nome completo
+- **Endereço**: Endereço completo de entrega
+- **Peso (kg)**: Peso da encomenda
+- **Tipo de Frete**: Expresso, Padrão ou Econômico
+
+**Ações:**
+- **Calcular Frete**: Processa o cálculo
+- **Gerar Etiqueta**: Cria etiqueta completa
+- **Limpar**: Reseta todos os campos
+
+#### Screenshot da Interface Swing
+
+**Teste de Uso:**
+
+![Swing UI Test](doc/images/UI-UX_TesteUso_2025-12-11_06h43m.png)
+
+*Interface Swing demonstrando cálculo de frete e geração de etiqueta*
+
+---
+
+### 📊 Relatórios de Cobertura JaCoCo
+
+O projeto utiliza **JaCoCo** para análise de cobertura de testes.
+
+#### Métricas Alcançadas
+- **Linhas**: ~95%
+- **Classes**: 100%
+- **Métodos**: ~93%
+- **Branches**: ~90%
+
+#### Como Gerar
+
+**Via Menu CLI (Recomendado):**
+```bash
+run.bat  # ou ./run.sh
+```
+Escolha a opção **[2] - Testes e Cobertura**
+
+**Via Maven:**
+```bash
+mvn clean test
+mvn jacoco:report
+```
+
+Relatório disponível em: `target/site/jacoco/index.html`
+
+#### Screenshot do Relatório JaCoCo
+
+**Relatório de Cobertura:**
+
+![JaCoCo Report](doc/images/JaCoCo_2025-12-09_06h01m.png)
+
+*Relatório JaCoCo mostrando cobertura de aproximadamente 95%*
+
+---
+
 ## 📂 Estrutura do Projeto
 
 ```
@@ -444,7 +543,14 @@ clean-codeDR2_AT/
 ├── 📂 doc/
 │   ├── 📄 DOCUMENTACAO_AT.md
 │   ├── 📄 EXECUTAR.md
-│   └── 📄 TESTES_COBERTURA.md
+│   ├── 📄 TESTES_COBERTURA.md
+│   └── 📂 images/
+│       ├── 🖼️ card.svg
+│       ├── 📊 JaCoCo_2025-12-09_06h01m.png
+│       ├── 🖥️ UI-UX_CLI_Welcome_2025-12-11_06h07m.png
+│       ├── 🖥️ UI-UX_CLI_Started_2025-12-11_06h10m.png
+│       ├── 🖥️ UI-UX_CLI_Finished_2025-12-11_06h13m.png
+│       └── 🖥️ UI-UX_TesteUso_2025-12-11_06h43m.png
 │
 ├── 📄 pom.xml
 ├── 📄 README.md

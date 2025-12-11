@@ -2079,7 +2079,237 @@ public class FreteExpresso implements CalculadoraFrete {
 
 ---
 
-## 10. Referências Bibliográficas
+## 10. Interfaces do Sistema e Relatórios
+
+### 10.1 Interface CLI (Menu Interativo)
+
+O sistema fornece uma interface de linha de comando moderna e colorida para facilitar o acesso a todas as funcionalidades do projeto.
+
+#### 10.1.1 Características do Menu CLI
+
+- **Design Moderno**: Utiliza paleta de cores Aura Theme com RGB ANSI
+- **Navegação Intuitiva**: Menu numerado com opções claras e descritivas
+- **Feedback Visual**: Uso estratégico de cores e ícones para melhorar UX
+- **Multiplataforma**: Scripts específicos para Windows (`.bat`) e Linux/macOS (`.sh`)
+- **Automação Completa**: Verifica pré-requisitos, compila, testa e executa
+
+#### 10.1.2 Scripts de Execução
+
+**Windows:**
+```bash
+run.bat
+```
+
+**Linux/macOS:**
+```bash
+chmod +x run.sh    # Apenas na primeira execução
+./run.sh
+```
+
+#### 10.1.3 Opções Disponíveis no Menu
+
+1. **Abrir Interface Gráfica** - Compila e inicia a aplicação Swing
+2. **Testes e Cobertura** - Executa suite JUnit 5 com relatório JaCoCo
+3. **Compilar Projeto** - Compila código-fonte e gera JAR executável
+4. **Limpar Build** - Remove artefatos de compilação (mvn clean)
+5. **Gerar JavaDoc** - Cria documentação técnica do código
+6. **Abrir Relatórios JaCoCo** - Visualiza relatórios de cobertura no navegador
+7. **Documentação** - Abre esta documentação técnica
+8. **Verificar Sistema** - Checa pré-requisitos (Java JDK 21+ e Maven 3.8+)
+0. **Sair** - Encerra o menu
+
+#### 10.1.4 Screenshots da Interface CLI
+
+**Tela de Boas-Vindas:**
+
+![CLI Welcome Screen](images/UI-UX_CLI_Welcome_2025-12-11_06h07m.png)
+
+*Menu principal exibindo todas as opções disponíveis com tema Aura*
+
+---
+
+**Menu em Execução:**
+
+![CLI Started](images/UI-UX_CLI_Started_2025-12-11_06h10m.png)
+
+*Interface CLI durante a execução de operações com feedback visual*
+
+---
+
+**Conclusão de Tarefa:**
+
+![CLI Finished](images/UI-UX_CLI_Finished_2025-12-11_06h13m.png)
+
+*Feedback visual após conclusão bem-sucedida de operação*
+
+---
+
+### 10.2 Interface Gráfica Swing
+
+Uma aplicação desktop moderna com tema escuro profissional, construída com Java Swing para gerenciamento de entregas e cálculo de fretes.
+
+#### 10.2.1 Características da Interface Swing
+
+- **Tema Dark Mode**: Esquema de cores escuras elegante e profissional
+- **Layout Responsivo**: Organização clara e intuitiva dos componentes
+- **Validações em Tempo Real**: Feedback imediato sobre dados inválidos
+- **Separação de Responsabilidades**: UI isolada da lógica de negócio
+- **Experiência Profissional**: Design moderno e polido
+
+#### 10.2.2 Como Executar a Interface Swing
+
+**Opção 1: Via Menu CLI (Recomendado)**
+1. Execute `run.bat` (Windows) ou `./run.sh` (Linux/macOS)
+2. Escolha a opção **[1] - Abrir Interface Gráfica**
+3. A aplicação será compilada e iniciada automaticamente
+
+**Opção 2: Via Maven Diretamente**
+```bash
+mvn clean compile
+mvn exec:java -Dexec.mainClass="br.com.logistica.ui.SistemaLogisticaUI"
+```
+
+**Opção 3: Via JAR Executável**
+```bash
+mvn clean package
+java -jar target/sistema-logistica-clean-1.0.0.jar
+```
+
+#### 10.2.3 Componentes da Interface
+
+**Painel de Entrada de Dados:**
+- Campo **Destinatário**: Nome completo do destinatário
+- Campo **Endereço**: Endereço completo de entrega
+- Campo **Peso (kg)**: Peso da encomenda em quilogramas
+- Seletor **Tipo de Frete**:
+  - Expresso (entrega rápida, taxa maior)
+  - Padrão (entrega normal)
+  - Econômico (entrega econômica, taxa menor)
+
+**Painel de Ações:**
+- Botão **Calcular Frete**: Processa o cálculo do frete
+- Botão **Limpar**: Limpa todos os campos do formulário
+- Botão **Gerar Etiqueta**: Cria etiqueta de envio completa
+
+**Painel de Resultados:**
+- **Valor do Frete**: Exibição formatada em R$
+- **Área de Etiqueta**: Texto completo da etiqueta gerada
+- **Informações Detalhadas**: Todos os dados da entrega
+
+#### 10.2.4 Validações Implementadas
+
+A interface valida automaticamente:
+
+- ✅ **Destinatário não vazio**: Campo obrigatório, não aceita espaços em branco
+- ✅ **Endereço não vazio**: Campo obrigatório, não aceita espaços em branco
+- ✅ **Peso válido**: Deve ser número positivo (> 0) e ≤ 1000kg
+- ✅ **Tipo de frete selecionado**: Obrigatório escolher uma opção
+- ✅ **Formato numérico do peso**: Valida se o valor é um número válido
+
+Mensagens de erro claras são exibidas em diálogos quando dados inválidos são detectados.
+
+#### 10.2.5 Screenshot da Interface Swing
+
+**Teste de Uso da Interface:**
+
+![Swing UI Test](images/UI-UX_TesteUso_2025-12-11_06h43m.png)
+
+*Interface gráfica Swing em uso, demonstrando cálculo de frete e geração de etiqueta*
+
+---
+
+### 10.3 Relatórios de Cobertura JaCoCo
+
+O projeto utiliza **JaCoCo (Java Code Coverage)** para análise detalhada de cobertura de testes, garantindo qualidade e confiabilidade do código.
+
+#### 10.3.1 Como Gerar Relatórios JaCoCo
+
+**Opção 1: Via Menu CLI (Recomendado)**
+1. Execute `run.bat` (Windows) ou `./run.sh` (Linux/macOS)
+2. Escolha a opção **[2] - Testes e Cobertura**
+3. O menu automaticamente:
+   - Limpa builds anteriores
+   - Executa todos os testes JUnit 5
+   - Gera relatório de cobertura JaCoCo
+   - Oferece abrir o relatório no navegador
+
+**Opção 2: Via Maven Diretamente**
+```bash
+mvn clean test
+mvn jacoco:report
+```
+
+O relatório HTML estará disponível em: `target/site/jacoco/index.html`
+
+**Opção 3: Abrir Relatório Existente**
+1. Execute `run.bat` ou `./run.sh`
+2. Escolha a opção **[6] - Abrir Relatórios JaCoCo**
+
+#### 10.3.2 Métricas de Cobertura Alcançadas
+
+- **Cobertura de Linhas**: ~95%
+- **Cobertura de Classes**: 100%
+- **Cobertura de Métodos**: ~93%
+- **Cobertura de Branches**: ~90%
+
+#### 10.3.3 Camadas Testadas
+
+- ✅ **Domain Layer**: Validações completas da entidade `Entrega`
+- ✅ **Strategy Layer**: Todos os cálculos de frete (Expresso, Padrão, Econômico)
+- ✅ **Service Layer**: Geração de etiquetas e resumos via `EtiquetaService`
+- ✅ **Exception Handling**: Todos os casos de erro e validações
+- ✅ **Factory Pattern**: Criação e registro de estratégias de frete
+
+#### 10.3.4 Screenshot do Relatório JaCoCo
+
+**Relatório de Cobertura Completo:**
+
+![JaCoCo Coverage Report](images/JaCoCo_2025-12-09_06h01m.png)
+
+*Relatório detalhado JaCoCo mostrando cobertura de aproximadamente 95% do código*
+
+---
+
+### 10.4 Uso dos Scripts de Automação
+
+Os scripts `run.bat` e `run.sh` automatizam todas as tarefas comuns do projeto.
+
+#### 10.4.1 Funcionalidades Automatizadas
+
+**Verificação de Pré-requisitos:**
+- Detecta automaticamente presença de Java JDK 21+
+- Verifica instalação do Maven 3.8+
+- Exibe versões instaladas e links de download se necessário
+
+**Compilação Inteligente:**
+- Limpa builds anteriores automaticamente
+- Compila código-fonte com tratamento de erros
+- Gera artefato JAR executável
+
+**Execução de Testes:**
+- Executa suite completa de testes JUnit 5
+- Gera relatório de cobertura JaCoCo automaticamente
+- Oferece abrir relatório no navegador padrão
+
+**Geração de Documentação:**
+- Cria JavaDoc completo do projeto
+- Oferece abrir documentação no navegador
+
+**Lançamento de Interface:**
+- Compila o projeto se necessário
+- Inicia interface gráfica Swing automaticamente
+
+#### 10.4.2 Vantagens dos Scripts
+
+1. **Experiência Unificada**: Mesmo comportamento em Windows e Linux/macOS
+2. **Feedback Visual**: Cores e mensagens claras durante operações
+3. **Tratamento de Erros**: Verifica condições antes de executar
+4. **Automação Completa**: Reduz necessidade de comandos manuais
+5. **Onboarding Rápido**: Novos desenvolvedores executam rapidamente
+
+---
+
+## 11. Referências Bibliográficas
 
 ### 10.1 Livros
 
